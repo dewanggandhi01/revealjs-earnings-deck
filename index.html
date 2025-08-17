@@ -1,0 +1,58 @@
+<!doctype html>
+trial = pd.read_csv("trial_balance.csv")
+assert abs(trial["debits"].sum() - trial["credits"].sum()) < 1e-2, "TB not balanced"
+
+# Quarter-over-quarter revenue growth
+trial["qoq"] = trial["revenue"].pct_change().round(3)
+print(trial.tail(4))
+        </code></pre>
+        <aside class="notes">Use this to show simple audit checks and growth calculation.</aside>
+      </section>
+
+      <!-- Math (financial formulas) -->
+      <section>
+        <h2>Financial Formulae</h2>
+        <p>NPV: \( \mathrm{NPV} = \sum_{t=1}^{T} \frac{CF_t}{(1+r)^t} - C_0 \)</p>
+        <p>CAGR: \( \mathrm{CAGR} = \left(\frac{V_f}{V_i}\right)^{1/n} - 1 \)</p>
+        <aside class="notes">Discuss discount rate assumptions and sensitivity analysis.</aside>
+      </section>
+
+      <!-- Another slide with notes -->
+      <section>
+        <h2>Next Steps</h2>
+        <p class="fragment">Finalize guidance</p>
+        <p class="fragment">Audit sign-off</p>
+        <p class="fragment">Investor Q&amp;A</p>
+        <aside class="notes">Invite questions; keep answers data-backed and concise.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal core -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <!-- Plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      controls: true,
+      progress: true,
+      history: true,
+      transition: 'slide',
+      plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.MathJax3 ],
+      math: {
+        mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
+        tex: { inlineMath: [['\\(','\\)'], ['$', '$']] }
+      }
+    });
+  </script>
+</body>
+</html>
